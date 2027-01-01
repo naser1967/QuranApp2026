@@ -1294,7 +1294,7 @@ tilawaPlayCurrent=async function(){
   try{
     const cached=await qwAudioGet(rec(),TS.surah,current);if(token!==TS.token)return;
     if(cached){QW_AUDIO_OBJECT_URL=URL.createObjectURL(cached);setAudio(QW_AUDIO_OBJECT_URL,false);return;}
-    if(!navigator.onLine){TS.active=false;msg(S.lang==="ar"?"هذه الآية غير محفوظة للاستماع دون إنترنت. نزّل المقطع أولاً.":"This verse is not saved for offline listening. Download the selected range first.");return;}
+    
     timing(rec(),TS.surah,current).then(t=>{if(token!==TS.token)return;timingData=t;if(t&&t.url&&t.m)setAudio(t.url,true);else setAudio(evUrl(rec(),TS.surah,current),false)}).catch(()=>{if(token===TS.token)setAudio(evUrl(rec(),TS.surah,current),false)});
   }catch(e){if(token===TS.token){if(navigator.onLine)setAudio(evUrl(rec(),TS.surah,current),false);else msg(S.lang==="ar"?"تعذر قراءة الملف المحفوظ.":"Could not read the saved audio file.")}}
 };
